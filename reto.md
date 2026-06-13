@@ -229,8 +229,10 @@ Considera subir Alke Wallet a tu portafolio, destacando las funcionalidades impl
 
 ### jQuery
 - [x] Cargado e integrado en el proyecto
-- [ ] Efectos visuales / animaciones con jQuery
-- [ ] Autocompletar en búsqueda de contactos
+- [x] Counter animado del saldo (menú y depósito)
+- [x] Filas de transacciones con fadeIn escalonado (menú y movimientos)
+- [x] Count-up animado en estadísticas de movimientos
+- [x] Pulse visual en botones de monto rápido al hacer clic
 
 ### Git y GitHub
 - [ ] Repositorio inicializado en GitHub
