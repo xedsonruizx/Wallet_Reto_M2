@@ -371,6 +371,21 @@ const AppManager = {
         });
 
         document.getElementById('submitDeposit').addEventListener('click', () => this.handleDeposit(user.id));
+
+        // jQuery: feedback visual en campo de monto
+        $('#depositAmount').on('input blur', function() {
+            const val = parseFloat($(this).val());
+            const max = user.balance > 0 ? 99999999 : 99999999;
+            if (!$(this).val()) {
+                $(this).removeClass('is-valid is-invalid');
+            } else if (!val || val <= 0) {
+                $(this).removeClass('is-valid').addClass('is-invalid');
+            } else {
+                $(this).removeClass('is-invalid').addClass('is-valid');
+            }
+        }).on('focus', function() {
+            $(this).removeClass('is-valid is-invalid');
+        });
     },
 
     setAmount(fieldId, amount) {
