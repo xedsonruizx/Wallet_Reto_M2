@@ -697,11 +697,18 @@ const AppManager = {
 
                 <!-- Lista -->
                 <div class="card border-0 shadow-sm rounded-4 fade-in d2">
-                    <div class="card-header bg-white border-0 py-3 px-4 d-flex justify-content-between align-items-center rounded-top-4">
-                        <h6 class="mb-0 fw-bold">Historial de transacciones</h6>
-                        <a href="menu.html" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold" style="font-size:.78rem;">
-                            <i class="fas fa-arrow-left me-1"></i>Volver
-                        </a>
+                    <div class="card-header bg-white border-0 py-3 px-4 rounded-top-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="mb-0 fw-bold">Historial de transacciones</h6>
+                            <a href="menu.html" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold" style="font-size:.78rem;">
+                                <i class="fas fa-arrow-left me-1"></i>Volver
+                            </a>
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0"><i class="fas fa-search text-muted" style="font-size:.75rem;"></i></span>
+                            <input type="text" id="txSearch" class="form-control bg-light border-start-0 rounded-end-3"
+                                placeholder="Buscar por nombre o descripción…" style="font-size:.82rem;">
+                        </div>
                     </div>
                     <div class="card-body p-0 pb-2">
                         ${txs.length === 0
@@ -739,6 +746,15 @@ const AppManager = {
                 </div>
 
             </div>`;
+
+        // jQuery: búsqueda en tiempo real sobre filas del historial
+        $('#txSearch').on('keyup', function() {
+            const term = $(this).val().toLowerCase().trim();
+            $('.tx-row').each(function() {
+                const text = $(this).text().toLowerCase();
+                $(this).toggle(term === '' || text.includes(term));
+            });
+        });
     },
 
     // ── Cuentas bancarias (CRUD) ─────────────────────────────────────
