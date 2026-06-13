@@ -130,6 +130,22 @@ const AppManager = {
 
         document.getElementById('loginForm').addEventListener('submit', e => this.handleLogin(e));
         document.getElementById('registerForm').addEventListener('submit', e => this.handleRegister(e));
+
+        // jQuery: auto-foco en email al cargar, y toggle mostrar/ocultar contraseña
+        $('#loginEmail').focus();
+        $('input[type="password"]').each(function() {
+            const $input = $(this);
+            const $toggle = $('<span>', {
+                html: '<i class="fas fa-eye"></i>',
+                css: { position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)',
+                       cursor:'pointer', color:'#94a3b8', fontSize:'.85rem' }
+            }).on('click', function() {
+                const isPass = $input.attr('type') === 'password';
+                $input.attr('type', isPass ? 'text' : 'password');
+                $(this).find('i').toggleClass('fa-eye fa-eye-slash');
+            });
+            $input.parent().css('position', 'relative').append($toggle);
+        });
     },
 
     handleLogin(event) {
