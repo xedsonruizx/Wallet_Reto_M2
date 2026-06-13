@@ -163,6 +163,7 @@ body {
     cursor: pointer; transition: all .15s; font-family: inherit;
 }
 .btn-quick:hover { background: #6366f1; border-color: #6366f1; color: white; }
+.btn-quick.tapped { transform: scale(0.9); background: #6366f1; border-color: #6366f1; color: white; }
 
 /* ── Botones de icono (acciones inline en tarjetas) ── */
 .btn-icon {

@@ -237,6 +237,23 @@ const AppManager = {
                 </div>
 
             </div>`;
+
+        // ── Efectos jQuery ──
+        // Counter del saldo
+        const $bal = $('.balance-amount');
+        const target = user.balance;
+        $bal.text('$0');
+        $({ n: 0 }).animate({ n: target }, {
+            duration: 950,
+            easing: 'swing',
+            step(now) { $bal.text(UIHelpers.formatMoney(now)); },
+            complete() { $bal.text(UIHelpers.formatMoney(target)); }
+        });
+
+        // Filas de transacciones en cascada
+        $('.tx-row').each(function(i) {
+            $(this).delay(i * 100).fadeIn(320);
+        });
     },
 
     getRecentTransactionsHTML(userId) {
@@ -256,7 +273,7 @@ const AppManager = {
         }
 
         return txs.map(tx => `
-            <div class="d-flex align-items-center gap-3 px-4 py-3 border-bottom">
+            <div class="tx-row d-flex align-items-center gap-3 px-4 py-3 border-bottom" style="display:none!important;">
                 <div class="grad-icon ${tx.type}">
                     <i class="${UIHelpers.getTransactionIcon(tx.type)}"></i>
                 </div>
@@ -372,10 +389,20 @@ const AppManager = {
 
         document.getElementById('submitDeposit').addEventListener('click', () => this.handleDeposit(user.id));
 
+        // jQuery: counter del saldo
+        const $bal = $('.balance-amount');
+        const target = user.balance;
+        $bal.text('$0');
+        $({ n: 0 }).animate({ n: target }, {
+            duration: 800,
+            easing: 'swing',
+            step(now) { $bal.text(UIHelpers.formatMoney(now)); },
+            complete() { $bal.text(UIHelpers.formatMoney(target)); }
+        });
+
         // jQuery: feedback visual en campo de monto
         $('#depositAmount').on('input blur', function() {
             const val = parseFloat($(this).val());
-            const max = user.balance > 0 ? 99999999 : 99999999;
             if (!$(this).val()) {
                 $(this).removeClass('is-valid is-invalid');
             } else if (!val || val <= 0) {
@@ -385,6 +412,12 @@ const AppManager = {
             }
         }).on('focus', function() {
             $(this).removeClass('is-valid is-invalid');
+        });
+
+        // jQuery: pulse en botones rápidos
+        $(document).on('click', '.btn-quick', function() {
+            $(this).addClass('tapped');
+            setTimeout(() => $(this).removeClass('tapped'), 180);
         });
     },
 
@@ -549,6 +582,12 @@ const AppManager = {
         });
 
         document.getElementById('sendMoneyForm').addEventListener('submit', e => this.handleSendMoney(e, user.id));
+
+        // ── Efectos jQuery ──
+        $(document).on('click', '.btn-quick', function() {
+            $(this).addClass('tapped');
+            setTimeout(() => $(this).removeClass('tapped'), 180);
+        });
     },
 
     renderContactGrid(contacts, userId) {
@@ -709,19 +748,19 @@ const AppManager = {
                     <div class="col-4 slide-up d1">
                         <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
                             <div class="text-muted fw-semibold text-uppercase mb-1" style="font-size:.68rem;letter-spacing:.5px;">Ingresos</div>
-                            <div class="fw-bold text-success" style="font-size:1rem;">+${UIHelpers.formatMoney(totalIn)}</div>
+                            <div class="fw-bold text-success stat-money" data-target="${totalIn}" style="font-size:1rem;">+$0</div>
                         </div>
                     </div>
                     <div class="col-4 slide-up d2">
                         <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
                             <div class="text-muted fw-semibold text-uppercase mb-1" style="font-size:.68rem;letter-spacing:.5px;">Egresos</div>
-                            <div class="fw-bold text-danger" style="font-size:1rem;">−${UIHelpers.formatMoney(totalOut)}</div>
+                            <div class="fw-bold text-danger stat-money" data-target="${totalOut}" style="font-size:1rem;">−$0</div>
                         </div>
                     </div>
                     <div class="col-4 slide-up d3">
                         <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
                             <div class="text-muted fw-semibold text-uppercase mb-1" style="font-size:.68rem;letter-spacing:.5px;">Total</div>
-                            <div class="fw-bold text-primary" style="font-size:1rem;">${txs.length}</div>
+                            <div class="fw-bold text-primary stat-count" data-target="${txs.length}" style="font-size:1rem;">0</div>
                         </div>
                     </div>
                 </div>
@@ -753,7 +792,7 @@ const AppManager = {
                                     </button>
                                </div>`
                             : txs.map(tx => `
-                                <div class="d-flex align-items-center gap-3 px-4 py-3 border-bottom">
+                                <div class="tx-row d-flex align-items-center gap-3 px-4 py-3 border-bottom" style="display:none!important;">
                                     <div class="grad-icon ${tx.type}">
                                         <i class="${UIHelpers.getTransactionIcon(tx.type)}"></i>
                                     </div>
@@ -778,12 +817,37 @@ const AppManager = {
 
             </div>`;
 
-        // jQuery: búsqueda en tiempo real sobre filas del historial
+        // jQuery: stats count-up
+        $('.stat-money').each(function() {
+            const $el  = $(this);
+            const isIn = $el.hasClass('text-success');
+            const end  = parseFloat($el.data('target')) || 0;
+            $({ n: 0 }).animate({ n: end }, {
+                duration: 900, easing: 'swing',
+                step(now) { $el.text((isIn ? '+' : '−') + UIHelpers.formatMoney(now)); },
+                complete() { $el.text((isIn ? '+' : '−') + UIHelpers.formatMoney(end)); }
+            });
+        });
+        $('.stat-count').each(function() {
+            const $el = $(this);
+            const end = parseInt($el.data('target')) || 0;
+            $({ n: 0 }).animate({ n: end }, {
+                duration: 700, easing: 'swing',
+                step(now) { $el.text(Math.floor(now)); },
+                complete() { $el.text(end); }
+            });
+        });
+
+        // jQuery: filas en cascada
+        $('.tx-row').each(function(i) {
+            $(this).delay(i * 80).fadeIn(280);
+        });
+
+        // jQuery: búsqueda en tiempo real
         $('#txSearch').on('keyup', function() {
             const term = $(this).val().toLowerCase().trim();
             $('.tx-row').each(function() {
-                const text = $(this).text().toLowerCase();
-                $(this).toggle(term === '' || text.includes(term));
+                $(this).toggle(term === '' || $(this).text().toLowerCase().includes(term));
             });
         });
     },
