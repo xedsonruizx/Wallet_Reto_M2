@@ -22,10 +22,9 @@ Aplicación de billetera digital desarrollada como proyecto integrador del **Mó
 
 - **Autenticación** — registro e inicio de sesión con validación de credenciales
 - **Dashboard** — saludo personalizado, saldo en tiempo real y últimas transacciones
-- **Depósitos** — selección de cuenta bancaria, monto con botones rápidos y descripción
+- **Depósitos** — monto con botones rápidos y descripción
 - **Envío de dinero** — selección de contacto, monto, descripción y resumen de saldo
 - **Movimientos** — historial completo con filtros y estadísticas
-- **Cuentas bancarias (CRUD)** — agregar, editar y eliminar cuentas vinculadas
 - **Contactos (CRUD)** — gestión de destinatarios con nombre, correo y banco desde la pantalla de envío
 - **Navbar responsivo** — glassmorphism con colapso en móvil
 - **Confirmación de cierre de sesión** — modal Bootstrap antes de cerrar sesión
@@ -44,7 +43,6 @@ Wallet_Reto_M2/
 │   ├── deposit.html         # Realizar depósito
 │   ├── sendmoney.html       # Enviar dinero + gestión de contactos
 │   ├── transactions.html    # Historial de movimientos
-│   └── accounts.html        # Gestión de cuentas bancarias
 │
 └── assets/
     ├── css/

@@ -137,7 +137,7 @@ const AppManager = {
             const $input = $(this);
             const $toggle = $('<span>', {
                 html: '<i class="fas fa-eye"></i>',
-                css: { position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)',
+                css: { position:'absolute', right:'12px', top:'50%', transform:'translateY(22%)',
                        cursor:'pointer', color:'#94a3b8', fontSize:'.85rem' }
             }).on('click', function() {
                 const isPass = $input.attr('type') === 'password';
@@ -184,7 +184,6 @@ const AppManager = {
         else if (path.includes('deposit.html'))      this.initDepositPage();
         else if (path.includes('sendmoney.html'))    this.initSendMoneyPage();
         else if (path.includes('transactions.html')) this.initTransactionsPage();
-        else if (path.includes('accounts.html'))     this.initAccountsPage();
     },
 
     // ── Menú / Dashboard ────────────────────────────────────────────
@@ -315,26 +314,6 @@ const AppManager = {
                                 </h6>
                             </div>
                             <div class="card-body p-4">
-
-                                ${StorageManager.getUserAccounts(user.id).length > 0 ? `
-                                <div class="mb-4">
-                                    <label class="form-label fw-semibold text-uppercase text-secondary" style="font-size:.72rem;letter-spacing:.5px;">Cuenta origen</label>
-                                    <select class="form-select rounded-3" id="depositAccount">
-                                        <option value="">— Sin especificar —</option>
-                                        ${StorageManager.getUserAccounts(user.id).map(a => `
-                                            <option value="${a.id}">${a.bankName} · ${a.accountType} · ****${a.accountNumber.slice(-4)}</option>
-                                        `).join('')}
-                                    </select>
-                                    <div class="mt-1">
-                                        <a href="accounts.html" class="small text-primary fw-semibold">
-                                            <i class="fas fa-cog me-1"></i>Gestionar cuentas
-                                        </a>
-                                    </div>
-                                </div>` : `
-                                <div class="alert alert-warning d-flex align-items-center gap-2 rounded-3 py-2 mb-4" style="font-size:.82rem;">
-                                    <i class="fas fa-university"></i>
-                                    <span>No tienes cuentas bancarias. <a href="accounts.html" class="fw-bold alert-link">Agrega una</a>.</span>
-                                </div>`}
 
                             <div class="mb-3">
                                     <label for="depositAmount" class="form-label fw-semibold text-uppercase text-secondary" style="font-size:.72rem;letter-spacing:.5px;">Monto</label>
@@ -885,216 +864,6 @@ const AppManager = {
                 $(this).toggle(term === '' || $(this).text().toLowerCase().includes(term));
             });
         });
-    },
-
-    // ── Cuentas bancarias (CRUD) ─────────────────────────────────────
-
-    initAccountsPage() {
-        const user      = AuthManager.getCurrentUser();
-        const container = document.getElementById('app-container');
-        if (!container) return;
-
-        container.innerHTML = `
-            <div class="container py-4">
-
-                <!-- Encabezado -->
-                <div class="d-flex align-items-center justify-content-between mb-4 fade-in">
-                    <div>
-                        <h4 class="text-white fw-bold mb-1" style="letter-spacing:-.3px;">Cuentas bancarias</h4>
-                        <p class="text-white-50 small mb-0">Administra tus cuentas para depósitos</p>
-                    </div>
-                    <button class="btn btn-light fw-bold rounded-3 shadow-sm"
-                        onclick="AppManager.openAccountModal()">
-                        <i class="fas fa-plus me-2"></i>Agregar
-                    </button>
-                </div>
-
-                <!-- Lista -->
-                <div id="accountsList">
-                    ${this.renderAccountsList(StorageManager.getUserAccounts(user.id))}
-                </div>
-
-                <!-- Modal agregar / editar -->
-                <div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountModalTitle" aria-hidden="true">
-                    <div class="modal-dialog modal-dialog-centered">
-                        <div class="modal-content border-0 rounded-4 shadow-lg">
-                            <div class="modal-header border-0 pb-0 px-4 pt-4">
-                                <h5 class="modal-title fw-bold" id="accountModalTitle">Agregar cuenta</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                            </div>
-                            <div class="modal-body px-4">
-                                <form id="accountForm" novalidate>
-                                    <input type="hidden" id="editAccountId">
-
-                                    <div class="mb-3">
-                                        <label for="accBank" class="form-label fw-semibold text-uppercase text-secondary" style="font-size:.72rem;letter-spacing:.5px;">Banco</label>
-                                        <select class="form-select rounded-3" id="accBank" required>
-                                            <option value="">Selecciona un banco…</option>
-                                            <option>Bancolombia</option>
-                                            <option>Nequi</option>
-                                            <option>Daviplata</option>
-                                            <option>Davivienda</option>
-                                            <option>Banco de Bogotá</option>
-                                            <option>BBVA Colombia</option>
-                                            <option>Banco Caja Social</option>
-                                            <option>Banco de Occidente</option>
-                                            <option>Scotiabank Colpatria</option>
-                                            <option>Otro</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="accNumber" class="form-label fw-semibold text-uppercase text-secondary" style="font-size:.72rem;letter-spacing:.5px;">Número de cuenta</label>
-                                        <input type="text" class="form-control rounded-3" id="accNumber"
-                                            placeholder="Ej: 123-456789-00" required>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="accType" class="form-label fw-semibold text-uppercase text-secondary" style="font-size:.72rem;letter-spacing:.5px;">Tipo de cuenta</label>
-                                        <select class="form-select rounded-3" id="accType" required>
-                                            <option value="">Selecciona el tipo…</option>
-                                            <option value="Ahorros">Ahorros</option>
-                                            <option value="Corriente">Corriente</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="mb-1">
-                                        <label for="accHolder" class="form-label fw-semibold text-uppercase text-secondary" style="font-size:.72rem;letter-spacing:.5px;">Titular</label>
-                                        <input type="text" class="form-control rounded-3" id="accHolder"
-                                            placeholder="Nombre del titular" required>
-                                    </div>
-                                </form>
-                            </div>
-                            <div class="modal-footer border-0 px-4 pb-4">
-                                <button type="button" class="btn btn-outline-secondary rounded-3 fw-semibold"
-                                    data-bs-dismiss="modal">Cancelar</button>
-                                <button type="button" class="btn btn-primary rounded-3 fw-bold px-4"
-                                    onclick="AppManager.saveAccount(${user.id})">
-                                    <i class="fas fa-save me-2"></i>Guardar
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>`;
-    },
-
-    renderAccountsList(accounts) {
-        if (accounts.length === 0) {
-            return `
-                <div class="card border-0 shadow-sm rounded-4 fade-in">
-                    <div class="card-body text-center py-5 text-muted">
-                        <i class="fas fa-university fs-1 d-block mb-3 opacity-50"></i>
-                        <h6 class="fw-bold text-secondary">Sin cuentas registradas</h6>
-                        <p class="small mb-3">Agrega una cuenta bancaria para facilitar tus depósitos</p>
-                        <button class="btn btn-primary btn-sm rounded-pill px-4 fw-bold"
-                            onclick="AppManager.openAccountModal()">
-                            <i class="fas fa-plus me-1"></i>Agregar cuenta
-                        </button>
-                    </div>
-                </div>`;
-        }
-
-        return `<div class="row g-3">
-            ${accounts.map(acc => `
-                <div class="col-md-6 fade-in">
-                    <div class="card border-0 shadow-sm rounded-4 h-100">
-                        <div class="card-body p-4">
-                            <div class="d-flex align-items-start justify-content-between mb-3">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="grad-icon transfer">
-                                        <i class="fas fa-university"></i>
-                                    </div>
-                                    <div>
-                                        <div class="fw-bold" style="font-size:.95rem;">${acc.bankName}</div>
-                                        <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary" style="font-size:.68rem;">
-                                            ${acc.accountType}
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="d-flex gap-2">
-                                    <button class="btn btn-sm btn-outline-secondary rounded-3"
-                                        onclick="AppManager.openAccountModal(${acc.id})" title="Editar">
-                                        <i class="fas fa-pen"></i>
-                                    </button>
-                                    <button class="btn btn-sm btn-outline-danger rounded-3"
-                                        onclick="AppManager.confirmDeleteAccount(${acc.id})" title="Eliminar">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="bg-body-secondary rounded-3 p-3">
-                                <div class="d-flex justify-content-between small mb-2">
-                                    <span class="text-muted">Número</span>
-                                    <span class="fw-semibold font-monospace">****${acc.accountNumber.replace(/\D/g,'').slice(-4)}</span>
-                                </div>
-                                <div class="d-flex justify-content-between small">
-                                    <span class="text-muted">Titular</span>
-                                    <span class="fw-semibold">${acc.holderName}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>`).join('')}
-        </div>`;
-    },
-
-    openAccountModal(accountId = null) {
-        document.getElementById('accountForm').reset();
-        document.getElementById('editAccountId').value = '';
-        document.getElementById('accountModalTitle').textContent = 'Agregar cuenta';
-
-        if (accountId) {
-            const acc = StorageManager.getAccountById(accountId);
-            if (acc) {
-                document.getElementById('accountModalTitle').textContent = 'Editar cuenta';
-                document.getElementById('editAccountId').value = acc.id;
-                document.getElementById('accBank').value   = acc.bankName;
-                document.getElementById('accNumber').value = acc.accountNumber;
-                document.getElementById('accType').value   = acc.accountType;
-                document.getElementById('accHolder').value = acc.holderName;
-            }
-        } else {
-            const user = AuthManager.getCurrentUser();
-            document.getElementById('accHolder').value = user.name;
-        }
-
-        new bootstrap.Modal(document.getElementById('accountModal')).show();
-    },
-
-    saveAccount(userId) {
-        const id     = document.getElementById('editAccountId').value;
-        const bank   = document.getElementById('accBank').value;
-        const number = document.getElementById('accNumber').value.trim();
-        const type   = document.getElementById('accType').value;
-        const holder = document.getElementById('accHolder').value.trim();
-
-        if (!bank || !number || !type || !holder) {
-            UIHelpers.showAlert('Completa todos los campos', 'danger');
-            return;
-        }
-
-        if (id) {
-            StorageManager.updateAccount(parseInt(id), { bankName: bank, accountNumber: number, accountType: type, holderName: holder });
-            UIHelpers.showAlert('Cuenta actualizada correctamente', 'success');
-        } else {
-            StorageManager.addAccount(userId, bank, number, type, holder);
-            UIHelpers.showAlert('Cuenta agregada correctamente', 'success');
-        }
-
-        bootstrap.Modal.getInstance(document.getElementById('accountModal')).hide();
-        document.getElementById('accountsList').innerHTML =
-            this.renderAccountsList(StorageManager.getUserAccounts(userId));
-    },
-
-    confirmDeleteAccount(accountId) {
-        if (!confirm('¿Eliminar esta cuenta bancaria?')) return;
-        StorageManager.deleteAccount(accountId);
-        UIHelpers.showAlert('Cuenta eliminada', 'warning');
-        const user = AuthManager.getCurrentUser();
-        document.getElementById('accountsList').innerHTML =
-            this.renderAccountsList(StorageManager.getUserAccounts(user.id));
     },
 
     navigateToPage(page) {

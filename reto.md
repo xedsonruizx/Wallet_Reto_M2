@@ -168,7 +168,7 @@ Considera subir Alke Wallet a tu portafolio, destacando las funcionalidades impl
 - [x] `pages/deposit.html` — Realizar depósito
 - [x] `pages/sendmoney.html` — Enviar dinero + búsqueda de contactos
 - [x] `pages/transactions.html` — Historial de movimientos
-- [x] `pages/accounts.html` — Gestión de cuentas bancarias
+- [ ] ~~`pages/accounts.html` — Gestión de cuentas bancarias~~ *(eliminado del flujo)*
 
 ### Autenticación
 - [x] Registro de usuario con validación de campos
@@ -179,7 +179,7 @@ Considera subir Alke Wallet a tu portafolio, destacando las funcionalidades impl
 
 ### Administración de fondos
 - [x] Visualización de saldo actual en dashboard
-- [x] Depósitos con selección de cuenta bancaria origen
+- [x] Depósitos con monto y descripción (sin selección de cuenta bancaria)
 - [x] Actualización dinámica del saldo tras cada operación
 - [x] Botones de monto rápido ($50k, $100k, $200k)
 - [x] Retiros de fondos — simulados mediante transferencias (el saldo disminuye al enviar dinero)
@@ -197,11 +197,11 @@ Considera subir Alke Wallet a tu portafolio, destacando las funcionalidades impl
 - [x] Vista de estadísticas (ingresos / egresos / total)
 - [x] Lista con badges de tipo de movimiento y fecha
 
-### Cuentas bancarias (CRUD)
-- [x] Agregar cuenta bancaria
-- [x] Editar cuenta bancaria
-- [x] Eliminar cuenta bancaria
-- [x] Selector de cuenta en pantalla de depósito
+### Cuentas bancarias *(eliminadas del flujo de depósito)*
+- [ ] ~~Agregar cuenta bancaria~~
+- [ ] ~~Editar cuenta bancaria~~
+- [ ] ~~Eliminar cuenta bancaria~~
+- [ ] ~~Selector de cuenta en pantalla de depósito~~
 
 ### Contactos (CRUD)
 - [x] Agregar contacto (nombre, correo, banco) vía modal Bootstrap
