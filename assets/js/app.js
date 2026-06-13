@@ -470,6 +470,15 @@ const AppManager = {
                                                 <i class="fas fa-user-plus me-1"></i>Nuevo contacto
                                             </button>
                                         </div>
+                                        <div class="input-group mb-2">
+                                            <span class="input-group-text text-secondary">
+                                                <i class="fas fa-search" style="font-size:.8rem;"></i>
+                                            </span>
+                                            <input type="text" id="contactSearch"
+                                                class="form-control rounded-end-3"
+                                                placeholder="Buscar por nombre, correo o banco…"
+                                                style="font-size:.875rem;">
+                                        </div>
                                         <div id="contactGrid">
                                             ${this.renderContactGrid(StorageManager.getUserContacts(user.id), user.id)}
                                         </div>
@@ -584,6 +593,32 @@ const AppManager = {
         document.getElementById('sendMoneyForm').addEventListener('submit', e => this.handleSendMoney(e, user.id));
 
         // ── Efectos jQuery ──
+        // Buscador de contactos en tiempo real
+        $('#contactSearch').on('input', function() {
+            const term = $(this).val().toLowerCase().trim();
+            $('#contactGrid [data-email]').each(function() {
+                const name  = $(this).data('name')  || '';
+                const email = $(this).data('email') || '';
+                const bank  = $(this).data('bank')  || '';
+                const match = !term ||
+                    name.toLowerCase().includes(term) ||
+                    email.toLowerCase().includes(term) ||
+                    bank.toLowerCase().includes(term);
+                $(this).toggleClass('d-none', !match);
+            });
+
+            // Mensaje si no hay resultados
+            const visible = $('#contactGrid [data-email]:not(.d-none)').length;
+            $('#contactNoResults').remove();
+            if (term && visible === 0) {
+                $('#contactGrid').append(
+                    '<p id="contactNoResults" class="text-center text-muted small py-3 mb-0">' +
+                    '<i class="fas fa-search me-1"></i>Sin resultados para "' + term + '"</p>'
+                );
+            }
+        });
+
+        // Pulse en botones rápidos
         $(document).on('click', '.btn-quick', function() {
             $(this).addClass('tapped');
             setTimeout(() => $(this).removeClass('tapped'), 180);

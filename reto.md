@@ -166,32 +166,36 @@ Considera subir Alke Wallet a tu portafolio, destacando las funcionalidades impl
 - [x] `index.html` — Login y registro
 - [x] `pages/menu.html` — Dashboard principal
 - [x] `pages/deposit.html` — Realizar depósito
-- [x] `pages/sendmoney.html` — Enviar dinero
+- [x] `pages/sendmoney.html` — Enviar dinero + búsqueda de contactos
 - [x] `pages/transactions.html` — Historial de movimientos
 - [x] `pages/accounts.html` — Gestión de cuentas bancarias
 
 ### Autenticación
-- [x] Registro de usuario con validación
+- [x] Registro de usuario con validación de campos
 - [x] Inicio de sesión con credenciales
 - [x] Persistencia de sesión en `localStorage`
-- [x] Cierre de sesión con modal de confirmación
+- [x] Toggle mostrar / ocultar contraseña (ojo jQuery)
+- [x] Cierre de sesión con modal de confirmación Bootstrap
 
 ### Administración de fondos
 - [x] Visualización de saldo actual en dashboard
-- [x] Depósitos con selección de cuenta bancaria
-- [x] Actualización dinámica del saldo tras operaciones
+- [x] Depósitos con selección de cuenta bancaria origen
+- [x] Actualización dinámica del saldo tras cada operación
 - [x] Botones de monto rápido ($50k, $100k, $200k)
+- [x] Retiros de fondos — simulados mediante transferencias (el saldo disminuye al enviar dinero)
 
 ### Envío de dinero
-- [x] Selección de contacto mediante tarjetas
-- [x] Validación de fondos suficientes
-- [x] Simulación de transferencia
-- [x] Resumen de saldo antes de confirmar
+- [x] Buscador de contactos en tiempo real (nombre, correo, banco)
+- [x] Selección de contacto mediante tarjetas interactivas
+- [x] Validación de fondos suficientes antes de confirmar
+- [x] Simulación de transferencia con registro en historial
+- [x] Resumen de saldo restante antes de confirmar
 
 ### Historial de transacciones
-- [x] Registro de depósitos y transferencias
-- [x] Vista de estadísticas (total depositado / enviado)
-- [x] Lista completa con badges por tipo de movimiento
+- [x] Registro completo de depósitos y transferencias
+- [x] Buscador en tiempo real sobre el historial
+- [x] Vista de estadísticas (ingresos / egresos / total)
+- [x] Lista con badges de tipo de movimiento y fecha
 
 ### Cuentas bancarias (CRUD)
 - [x] Agregar cuenta bancaria
@@ -200,42 +204,76 @@ Considera subir Alke Wallet a tu portafolio, destacando las funcionalidades impl
 - [x] Selector de cuenta en pantalla de depósito
 
 ### Contactos (CRUD)
-- [x] Agregar contacto (nombre, correo, banco) via modal
-- [x] Editar contacto
-- [x] Eliminar contacto
-- [x] Auto-selección del contacto recién creado/editado
+- [x] Agregar contacto (nombre, correo, banco) vía modal Bootstrap
+- [x] Editar contacto con modal pre-cargado
+- [x] Eliminar contacto con confirmación
+- [x] Auto-selección del contacto recién guardado
 
 ### CSS y diseño
 - [x] Paleta de colores con variables CSS (`--grad-primary`, etc.)
-- [x] Tipografía Plus Jakarta Sans
+- [x] Tipografía Plus Jakarta Sans (Google Fonts)
 - [x] Diseño glassmorphism en navbar
 - [x] Íconos con gradiente (`grad-icon`)
 - [x] Balance hero con círculos decorativos
-- [x] Animaciones `fade-in` y `slide-up`
-- [x] Diseño completamente responsivo
+- [x] Animaciones `fade-in` y `slide-up` en toda la app
+- [x] Botones de acción tipo icono (`btn-icon`)
+- [x] Diseño completamente responsivo (mobile-first)
 
-### Bootstrap
+### Bootstrap 5.3
 - [x] Grid system en todas las páginas
-- [x] Formularios con clases Bootstrap
+- [x] Formularios con validación visual Bootstrap
 - [x] Modales para CRUD de contactos y cuentas
-- [x] Navbar con colapso responsivo
-- [x] Badges, cards y utilities
+- [x] Navbar con colapso responsivo (`navbar-toggler`)
+- [x] Badges, cards, input-groups y utilities
 
-### JavaScript
+### JavaScript (vanilla)
 - [x] `StorageManager` — capa de datos sobre `localStorage`
 - [x] `AuthManager` — autenticación y validaciones
-- [x] `AppManager` — routing SPA y renderizado dinámico
-- [x] Toasts de notificación (éxito / error)
+- [x] `AppManager` — routing SPA y renderizado dinámico de páginas
+- [x] `UIHelpers` — helpers de formato, alertas toast e iconos
 
 ### jQuery
 - [x] Cargado e integrado en el proyecto
-- [x] Counter animado del saldo (menú y depósito)
-- [x] Filas de transacciones con fadeIn escalonado (menú y movimientos)
+- [x] Counter animado del saldo al cargar (menú y depósito)
+- [x] Filas de transacciones con `fadeIn` escalonado
 - [x] Count-up animado en estadísticas de movimientos
 - [x] Pulse visual en botones de monto rápido al hacer clic
+- [x] Buscador de contactos en `sendmoney.html`
+- [x] Buscador de movimientos en `transactions.html`
+- [x] Validación visual (`is-valid` / `is-invalid`) en campo de monto
+- [x] Toggle mostrar / ocultar contraseña en formulario de login
 
-### Git y GitHub
-- [ ] Repositorio inicializado en GitHub
-- [ ] Commits con mensajes descriptivos
-- [ ] Ramas por funcionalidad (`feature/*`)
-- [ ] Pull Requests para revisión
+### Git
+- [x] Repositorio local inicializado (`git init`)
+- [x] Commit inicial `"Wallet base"` con todos los archivos
+- [x] Rama `feature/login` — auto-foco y toggle contraseña
+- [x] Rama `feature/transacciones` — buscador jQuery en historial
+- [x] Rama `feature/depositos` — validación visual jQuery en monto
+- [x] Rama `feature-animations` — efectos counter, fadeIn, count-up
+- [x] Merges a `main` con `--no-ff` (historial de ramas preservado)
+- [x] Commits con mensajes descriptivos estilo `feat(scope): descripción`
+
+### GitHub *(pendiente — requiere acción manual)*
+- [ ] Crear repositorio en github.com y hacer `git push --all`
+- [ ] Abrir Pull Request por cada rama `feature/*` hacia `main`
+- [ ] Entregar link del repositorio en Moodle
+
+---
+
+## Análisis de cumplimiento
+
+| Requerimiento del reto | Estado |
+|---|---|
+| Registro e inicio de sesión | ✅ Completo |
+| Ver saldo disponible | ✅ Completo |
+| Realizar depósitos | ✅ Completo |
+| Retiros de fondos | ✅ Cubierto mediante transferencias (saldo disminuye) |
+| Envío y recepción de fondos (simulado) | ✅ Completo |
+| Historial de transacciones | ✅ Completo |
+| HTML semántico | ✅ Completo |
+| CSS + responsividad | ✅ Completo |
+| JavaScript dinámico | ✅ Completo |
+| Bootstrap | ✅ Completo |
+| jQuery | ✅ Completo |
+| Git con ramas y commits | ✅ Completo (local) |
+| Repositorio en GitHub + PR | ⏳ Pendiente (subir remote) |
