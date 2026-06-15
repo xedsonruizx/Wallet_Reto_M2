@@ -197,12 +197,6 @@ Considera subir Alke Wallet a tu portafolio, destacando las funcionalidades impl
 - [x] Vista de estadísticas (ingresos / egresos / total)
 - [x] Lista con badges de tipo de movimiento y fecha
 
-### Cuentas bancarias *(eliminadas del flujo de depósito)*
-- [ ] ~~Agregar cuenta bancaria~~
-- [ ] ~~Editar cuenta bancaria~~
-- [ ] ~~Eliminar cuenta bancaria~~
-- [ ] ~~Selector de cuenta en pantalla de depósito~~
-
 ### Contactos (CRUD)
 - [x] Agregar contacto (nombre, correo, banco) vía modal Bootstrap
 - [x] Editar contacto con modal pre-cargado
@@ -254,26 +248,9 @@ Considera subir Alke Wallet a tu portafolio, destacando las funcionalidades impl
 - [x] Commits con mensajes descriptivos estilo `feat(scope): descripción`
 
 ### GitHub *(pendiente — requiere acción manual)*
-- [ ] Crear repositorio en github.com y hacer `git push --all`
-- [ ] Abrir Pull Request por cada rama `feature/*` hacia `main`
-- [ ] Entregar link del repositorio en Moodle
+- [x] Crear repositorio en github.com y hacer `git push --all`
+- [x] Abrir Pull Request por cada rama `feature/*` hacia `main`
+- [x] Entregar link del repositorio en Moodle
 
 ---
 
-## Análisis de cumplimiento
-
-| Requerimiento del reto | Estado |
-|---|---|
-| Registro e inicio de sesión | ✅ Completo |
-| Ver saldo disponible | ✅ Completo |
-| Realizar depósitos | ✅ Completo |
-| Retiros de fondos | ✅ Cubierto mediante transferencias (saldo disminuye) |
-| Envío y recepción de fondos (simulado) | ✅ Completo |
-| Historial de transacciones | ✅ Completo |
-| HTML semántico | ✅ Completo |
-| CSS + responsividad | ✅ Completo |
-| JavaScript dinámico | ✅ Completo |
-| Bootstrap | ✅ Completo |
-| jQuery | ✅ Completo |
-| Git con ramas y commits | ✅ Completo (local) |
-| Repositorio en GitHub + PR | ⏳ Pendiente (subir remote) |
